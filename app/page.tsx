@@ -1,65 +1,102 @@
-import Image from "next/image";
+"use client";
+
+import { useAuth } from "@/context/AuthContext";
+import { Flame, ShieldCheck, TrendingUp } from "lucide-react";
+import LoginButton from "./components/LoginButton";
+import LogoutButton from "./components/LogoutButton";
+import CreatePost from "./components/CreatePost";
+import PostFeed from "./components/PostFeed";
 
 export default function Home() {
+  const { user } = useAuth();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <main className="min-h-screen px-4 py-6 text-slate-900 sm:px-6 lg:px-8">
+      <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
+        <header className="rounded-[1.75rem] border border-white/70 bg-white/90 p-6 shadow-[0_25px_80px_rgba(15,23,42,0.08)] backdrop-blur">
+          <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.32em] text-orange-500">
+                Mini Reddit Style Feed
+              </p>
+              <h1 className="mt-2 max-w-3xl text-4xl font-black text-slate-950 sm:text-5xl">
+                Discuss ideas in a cleaner, more scrollable community feed.
+              </h1>
+              <p className="mt-3 max-w-2xl text-base text-slate-600">
+                Your app now focuses on posts with better structure: title, description, tags, and live likes.
+              </p>
+            </div>
+            {user && (
+              <div className="flex flex-wrap items-center gap-3 rounded-full border border-slate-200 bg-slate-50 px-4 py-3 text-sm text-slate-600">
+                <span className="font-semibold text-slate-900">{user.displayName}</span>
+                <LogoutButton />
+              </div>
+            )}
+          </div>
+
+          <div className="mt-6 grid gap-3 md:grid-cols-3">
+            <div className="rounded-2xl bg-orange-50 p-4">
+              <div className="inline-flex rounded-full bg-white p-2 text-orange-500 shadow-sm">
+                <Flame className="h-5 w-5" />
+              </div>
+              <p className="mt-3 font-semibold text-slate-900">Reddit-inspired feed</p>
+              <p className="mt-1 text-sm text-slate-600">Card voting rail, scanning-friendly titles, and roomy discussion previews.</p>
+            </div>
+            <div className="rounded-2xl bg-sky-50 p-4">
+              <div className="inline-flex rounded-full bg-white p-2 text-sky-600 shadow-sm">
+                <TrendingUp className="h-5 w-5" />
+              </div>
+              <p className="mt-3 font-semibold text-slate-900">Stronger post structure</p>
+              <p className="mt-1 text-sm text-slate-600">Every new post supports title, description, and tags for better discovery.</p>
+            </div>
+            <div className="rounded-2xl bg-emerald-50 p-4">
+              <div className="inline-flex rounded-full bg-white p-2 text-emerald-600 shadow-sm">
+                <ShieldCheck className="h-5 w-5" />
+              </div>
+              <p className="mt-3 font-semibold text-slate-900">App-ready polish</p>
+              <p className="mt-1 text-sm text-slate-600">A clearer landing area, better buttons, and balanced desktop/mobile spacing.</p>
+            </div>
+          </div>
+
+          {!user && (
+            <div className="mt-6 rounded-3xl border border-slate-200 bg-slate-50 p-6 text-center shadow-inner shadow-white">
+              <p className="text-lg font-medium text-slate-900">Sign in to start posting, tagging, and liking in real time.</p>
+              <div className="mt-4 flex justify-center">
+                <LoginButton />
+              </div>
+            </div>
+          )}
+        </header>
+
+        {user ? (
+          <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+            <div className="space-y-6">
+              <CreatePost />
+              <PostFeed />
+            </div>
+
+            <aside className="space-y-6">
+              <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_18px_45px_rgba(15,23,42,0.06)]">
+                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-orange-500">Feed tips</p>
+                <h2 className="mt-2 text-xl font-bold text-slate-950">Write posts people can scan fast</h2>
+                <ul className="mt-4 space-y-3 text-sm text-slate-600">
+                  <li>Use a short title that explains the topic immediately.</li>
+                  <li>Add enough description so readers understand the context.</li>
+                  <li>Use tags like `react`, `firebase`, or `design` to group topics.</li>
+                </ul>
+              </section>
+
+              <section className="rounded-3xl border border-slate-200 bg-white p-5 shadow-[0_18px_45px_rgba(15,23,42,0.06)]">
+                <p className="text-xs font-semibold uppercase tracking-[0.28em] text-orange-500">Community</p>
+                <h2 className="mt-2 text-xl font-bold text-slate-950">Built for conversation</h2>
+                <p className="mt-3 text-sm leading-6 text-slate-600">
+                  The layout is now closer to a forum feed: strong hierarchy, voting emphasis, and a cleaner reading column.
+                </p>
+              </section>
+            </aside>
+          </div>
+        ) : null}
+      </div>
+    </main>
   );
 }
